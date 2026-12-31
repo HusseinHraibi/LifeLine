@@ -1,0 +1,22 @@
+{
+  "name": "lifeline-csci426-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "db:setup": "node scripts/setup-database.js",
+    "db:seed-demos": "node scripts/setup-database.js --seed-demos",
+    "db:create-runtime-user": "node scripts/create-runtime-user.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "mysql2": "^3.27.0"
+  }
+}
