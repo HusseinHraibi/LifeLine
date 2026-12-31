@@ -33,6 +33,67 @@
 .request-details {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.demo-request {
+  margin: 6px 0 0;
+  color: #6c2633;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.workflow-status {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 3px 9px;
+  border-radius: 6px;
+  color: #65585e;
+  background: #f3ebe7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-open,
+.status-accepted,
+.status-fulfilled,
+.status-resolved {
+  background: #e8f3ec;
+  color: #24583b;
+}
+
+.status-cancelled,
+.status-declined,
+.status-moderated {
+  background: #fae9eb;
+  color: #872738;
+}
+
+.request-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.request-card-actions button {
+  padding: 9px 12px;
+  border: 1px solid #a6192e;
+  border-radius: 6px;
+  background-color: white;
+  color: #a6192e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.request-card-actions button:hover:not(:disabled),
+.lifeline-form .request-form-cancel:hover:not(:disabled) {
+  background-color: #fff0ec;
+}
+
+.request-card-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .request-card h2 {
@@ -113,6 +174,14 @@
 
 .donation-form p {
   line-height: 1.6;
+}
+
+.donation-form .lifeline-form textarea {
+  min-height: 88px;
+}
+
+.donation-form a {
+  color: #a6192e;
 }
 
 .donation-note {

@@ -20,7 +20,7 @@ function Features() {
         <span className="feature-number" aria-hidden="true">02</span>
         <div>
           <h2>Blood-type checker</h2>
-          <p>Select your blood type to check potential red cell compatibility. The hospital confirms if you can donate.</p>
+          <p>Check potential red cell compatibility, then sign in to make an offer on an open request. The hospital confirms if you can donate.</p>
           <Link to="/requests">Find a request to check</Link>
         </div>
       </section>

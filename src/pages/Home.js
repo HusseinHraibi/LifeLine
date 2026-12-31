@@ -35,7 +35,7 @@ function Home() {
           <article className="home-step">
             <span className="home-step-number">03</span>
             <h3>Add a request</h3>
-            <p>Use the request form to add a blood request to the list during your visit.</p>
+            <p>Log in to add a blood request and update it later.</p>
           </article>
         </div>
       </section>

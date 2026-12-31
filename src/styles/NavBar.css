@@ -7,13 +7,33 @@
     background-color: #a6192e;
   }
   
-  .navbar a {
+  .navbar a,
+  .navbar button {
     color: white;
     text-decoration: none;
     padding: 8px;
   }
+
+  .navbar button {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .navbar button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .nav-auth-error {
+    flex: 0 0 100%;
+    color: white;
+  }
   
   .navbar a:hover,
-  .navbar a:focus-visible {
+  .navbar a:focus-visible,
+  .navbar button:hover,
+  .navbar button:focus-visible {
     text-decoration: underline;
   }

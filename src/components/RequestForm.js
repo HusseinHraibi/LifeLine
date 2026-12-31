@@ -1,17 +1,20 @@
 import { useState } from 'react';
+import bloodTypes from '../data/bloodTypes';
 import '../styles/Forms.css';
 
-function RequestForm({ onAddRequest }) {
-  const [values, setValues] = useState({ bloodType: '', hospital: '', area: '', units: '' });
+const emptyRequest = { bloodType: '', hospital: '', area: '', units: '' };
+const maxUnits = 4294967295;
+
+function RequestForm({ request, onSave, onCancel, saving, disabled }) {
+  const [values, setValues] = useState(request || emptyRequest);
   const [message, setMessage] = useState('');
-  const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
   function handleChange(e) {
     setValues({ ...values, [e.target.name]: e.target.value });
     setMessage('');
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     if (!values.bloodType || !values.hospital.trim() || !values.area.trim() || !values.units) {
       setMessage('Please fill in all four fields.');
@@ -19,42 +22,44 @@ function RequestForm({ onAddRequest }) {
     }
 
     const units = Number(values.units);
-    if (units < 1 || units % 1 !== 0) {
-      setMessage('Units must be a whole number of at least 1.');
+    if (!Number.isInteger(units) || units < 1 || units > maxUnits) {
+      setMessage(`Units must be a whole number between 1 and ${maxUnits}.`);
       return;
     }
 
-    onAddRequest({
+    setMessage('');
+    const saved = await onSave({
       bloodType: values.bloodType,
       hospital: values.hospital.trim(),
       area: values.area.trim(),
       units: units
     });
-    setValues({ bloodType: '', hospital: '', area: '', units: '' });
-    setMessage('Your request has been added to the list below.');
+    if (saved) setValues(emptyRequest);
   }
 
   return (
     <section className="request-form-section">
-      <h2>Add a blood request</h2>
-      <p>Entries stay on this page until you leave or reload. No hospital is notified.</p>
+      <h2>{request ? 'Edit blood request' : 'Add a blood request'}</h2>
       <form className="lifeline-form" onSubmit={handleSubmit} noValidate>
         <label htmlFor="request-type">Blood type</label>
-        <select id="request-type" name="bloodType" value={values.bloodType} onChange={handleChange} required>
+        <select id="request-type" name="bloodType" value={values.bloodType} onChange={handleChange} disabled={disabled} required>
           <option value="">Select blood type</option>
           {bloodTypes.map((type) => <option key={type} value={type}>{type}</option>)}
         </select>
 
         <label htmlFor="request-hospital">Hospital</label>
-        <input id="request-hospital" name="hospital" value={values.hospital} onChange={handleChange} required />
+        <input id="request-hospital" name="hospital" value={values.hospital} onChange={handleChange} maxLength={150} disabled={disabled} required />
 
         <label htmlFor="request-area">City or area</label>
-        <input id="request-area" name="area" value={values.area} onChange={handleChange} required />
+        <input id="request-area" name="area" value={values.area} onChange={handleChange} maxLength={100} disabled={disabled} required />
 
         <label htmlFor="request-units">Units needed</label>
-        <input id="request-units" name="units" type="number" min="1" step="1" value={values.units} onChange={handleChange} required />
+        <input id="request-units" name="units" type="number" min="1" max={maxUnits} step="1" value={values.units} onChange={handleChange} disabled={disabled} required />
 
-        <button type="submit">Add request</button>
+        <div className="request-form-actions">
+          <button type="submit" disabled={disabled}>{saving ? 'Saving…' : request ? 'Save changes' : 'Add request'}</button>
+          {request && <button className="request-form-cancel" type="button" onClick={onCancel} disabled={disabled}>Cancel</button>}
+        </div>
         <p className="form-message" role="status">{message}</p>
       </form>
     </section>

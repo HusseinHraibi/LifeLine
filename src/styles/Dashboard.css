@@ -1,0 +1,96 @@
+.dashboard-section {
+  margin-top: 28px;
+}
+
+.dashboard-section > h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.dashboard-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+}
+
+.dashboard-links a {
+  color: #a6192e;
+  font-weight: 600;
+}
+
+.dashboard-profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #fff8f6;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-profile dt {
+  font-weight: 600;
+}
+
+.dashboard-profile dd {
+  margin: 4px 0 0;
+}
+
+.dashboard-count {
+  margin: 0 0 12px;
+  color: #65585e;
+}
+
+.dashboard-count strong {
+  color: #a6192e;
+  font-size: 20px;
+}
+
+.dashboard-note {
+  margin: 0;
+  color: #65585e;
+}
+
+.dashboard-stats dd {
+  color: #a6192e;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.dashboard-messages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-messages li {
+  padding: 14px 12px;
+  border-bottom: 1px solid #d9d2cb;
+  background-color: #fff8f6;
+}
+
+.dashboard-messages h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.contact-message-body {
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+}
+
+.workflow-actions {
+  margin-top: 12px;
+}
+
+.workflow-form textarea {
+  min-height: 88px;
+}
+
+.workflow-form button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}

@@ -1,8 +1,10 @@
 import '../styles/RequestCard.css';
 import { useState } from 'react';
 import DonationForm from './DonationForm';
+import { requestStatuses } from '../data/workflows';
 
-function RequestCard({ bloodType, hospital, area, units, isOwnRequest }) {
+function RequestCard({ request, onEdit, onDelete, onClose, showChecker, actionsDisabled, deleting }) {
+  const { bloodType, hospital, area, units, isDemo, isOwnRequest, status } = request;
   const [showForm, setShowForm] = useState(false);
 
   function toggleForm() {
@@ -18,16 +20,30 @@ function RequestCard({ bloodType, hospital, area, units, isOwnRequest }) {
       <div className="request-details">
         <p className="request-location">{area}, Lebanon</p>
         <h2>{hospital}</h2>
+        <p className={`workflow-status status-${status}`}>{requestStatuses[status]}</p>
+        {isDemo && <p className="demo-request">Demo request</p>}
       </div>
       <p className="request-units">
         <strong>{units}</strong>
-        <span>{units === 1 ? 'unit needed' : 'units needed'}</span>
+        <span>{units === 1 ? 'unit' : 'units'} {status === 'open' ? 'needed' : 'originally requested'}</span>
       </p>
-      {isOwnRequest && <span className="own-request">Your request</span>}
-      {!isOwnRequest && <button className="donate-button" type="button" onClick={toggleForm} aria-expanded={showForm}>
-        {showForm ? 'Close checker' : 'I want to donate'}
+      {isOwnRequest && !isDemo && <span className="own-request">Your request</span>}
+      {showChecker && (!isOwnRequest || isDemo) && <button className="donate-button" type="button" onClick={toggleForm} aria-expanded={showForm}>
+        {showForm ? 'Close checker' : 'Check compatibility'}
       </button>}
-      {showForm && <DonationForm bloodType={bloodType} />}
+      {onEdit && onDelete && (
+        <div className="request-card-actions">
+          <button type="button" onClick={onEdit} disabled={actionsDisabled}>Edit</button>
+          {status === 'open' && (
+            <>
+              <button type="button" onClick={() => onClose('fulfilled')} disabled={actionsDisabled}>Mark fulfilled</button>
+              <button type="button" onClick={() => onClose('cancelled')} disabled={actionsDisabled}>Cancel request</button>
+            </>
+          )}
+          <button type="button" onClick={onDelete} disabled={actionsDisabled}>{deleting ? 'Deleting…' : 'Delete'}</button>
+        </div>
+      )}
+      {showChecker && showForm && <DonationForm key={bloodType} request={request} />}
     </article>
   );
 }
