@@ -1,0 +1,10 @@
+[build]
+  base = "."
+  publish = "build"
+  command = "node scripts/check-hosted-api.cjs https://lifeline-csci426.netlify.app && npm run build"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PUBLIC_URL = "/"
+  REACT_APP_HASH_ROUTER = "false"
+  GENERATE_SOURCEMAP = "false"
